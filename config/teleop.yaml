@@ -1,0 +1,71 @@
+elfin5_openteach_teleop:
+  ros__parameters:
+    controller_pose_topic: /quest/right_hand_pose
+    controller_joy_topic: /quest/joy
+    planning_frame: elfin_base_link
+    end_link: pgea_tcp_link
+    servo_twist_topic: /elfin_servo_node/delta_twist_cmds
+    joint_state_topic: /joint_states
+    start_servo_service: /elfin_servo_node/start_servo
+    unpause_servo_service: /elfin_servo_node/unpause_servo
+    gripper_service: /pgea_gripper/set_closed
+
+    publish_rate: 70.0
+    stale_timeout: 0.35
+
+    deadman_button: right_trigger
+    reset_anchor_button: b
+    gripper_axis: right_grip
+
+    position_gain: 2.4
+    orientation_gain: 1.2
+    max_linear_speed: 0.18
+    max_angular_speed: 0.75
+    command_filter_alpha: 0.55
+    max_linear_accel: 0.80
+    max_angular_accel: 3.00
+    controller_translation_scale: 1.0
+    pose_deadband: 0.006
+    angular_deadband: 0.035
+
+    linear_axes: [0, 1, 2]
+    linear_signs: [1.0, 1.0, 1.0]
+    angular_axes: [0, 1, 2]
+    angular_signs: [0.0, 0.0, 1.0]
+
+    workspace_clamp_enabled: true
+    workspace_min: [0.12, -0.45, 0.10]
+    workspace_max: [0.75, 0.45, 0.85]
+
+    record_enabled: true
+    record_only_active: true
+    dataset_dir: openteach_lerobot_dataset
+    task_prompt: pick up the target object
+
+quest_input_adapter:
+  ros__parameters:
+    input_pose_topic: /openteach/right_controller_pose
+    input_joy_topic: /openteach/right_controller_joy
+    output_pose_topic: /quest/right_hand_pose
+    output_joy_topic: /quest/joy
+
+openteach_zmq_receiver:
+  ros__parameters:
+    host: 0.0.0.0
+    remote_port: 8125
+    pause_port: 8100
+    pose_topic: /quest/right_hand_pose
+    joy_topic: /quest/joy
+    frame_id: openteach_quest
+    publish_rate: 70.0
+    stale_timeout: 0.5
+
+oculus_reader_node:
+  ros__parameters:
+    hand: r
+    publish_rate: 70.0
+    pose_topic: /quest/right_hand_pose
+    twist_topic: /quest/right_hand_twist
+    joy_topic: /quest/joy
+    frame_id: quest_world
+    jump_reject_distance: 0.12
